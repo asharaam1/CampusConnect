@@ -56,9 +56,7 @@ export default function FeedScreen({ navigation }: { navigation: any }) {
         <PostCard
           post={item}
           liked={liked}
-          onLike={() =>
-            toggleLike(item.id, liked, item.authorId, item.content)
-          }
+          onLike={() => toggleLike(item.id, liked, item.authorId, item.content)}
           onPressComments={() =>
             navigation.navigate("Comments", {
               postId: item.id,
@@ -69,7 +67,7 @@ export default function FeedScreen({ navigation }: { navigation: any }) {
         />
       );
     },
-    [navigation, toggleLike, user]
+    [navigation, toggleLike, user],
   );
 
   if (loading && !refreshing) {
